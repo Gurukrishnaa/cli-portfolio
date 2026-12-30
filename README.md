@@ -1,68 +1,37 @@
-# PortOS v1.0 (Beta) 🖥️
+# Guru Krishnaa K. — Developer Portfolio
 
-> "It runs on Next.js but dreams of being a Linux distro."
+Bespoke, gallery-grade portfolio built for [`gurukrishnaak.is-a.dev`](https://gurukrishnaak.is-a.dev).
 
-A fully interactive **Terminal Portfolio** that turns your browser into a command-line interface. Built with Next.js, Tailwind CSS, and a love for retro aesthetics.
+> The previous terminal portfolio (**PortOS v1**) is permanently preserved on the [`old-portfolio`](https://github.com/Gurukrishnaa/cli-portfolio/tree/old-portfolio) branch.
 
-## 🚀 Features
+## Stack
 
-- **Interactive File System**: Navigate with `cd`, `ls`, and `cat`.
-- **Real Email Protocol**: Send me a message directly from the terminal via `contact`.
-- **Minigames**:
-  - 🐍 `snake`: Slither around when you should be working.
-- **Themes**: Switch styles with `theme <name>` (Matrix, Drac, Cyber, Amber).
-- **Easter Eggs**: Try `sudo`, `rm -rf /`, or `test` (if you dare).
-- **Mobile Friendly**: Responsive design that works on phones (virtual keyboard support).
+- **Core:** Vite + React 19 + TypeScript + Tailwind CSS v4
+- **3D / WebGL:** Three.js with `@react-three/fiber` and `@react-three/drei`
+- **Motion:** GSAP 3.13+ (`SplitText`, `ScrollTrigger`, `Flip`, `DrawSVGPlugin`) + `@gsap/react` + Lenis inertial scrolling
+- **Custom Components (`./design` React Bits references):**
+  - `Galaxy` — Ambient starfield shader background
+  - `TechText` — Interactive vector-outline hero display wordmark
+  - `Shuffle` — GSAP-powered mechanical glyph reel headings
+  - `LogoLoop` — Draggable, hover-pausing technology marquee
+  - `StickerPeel` — Holographic die-cut vinyl badge
 
-## 🛠️ Usage
+## Customization
 
-### Commands
+All personal details, projects, metrics, links, experience timeline items, and tech stack entries are centralized in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-| Command    | Description                               |
-| :--------- | :---------------------------------------- |
-| `help`     | List all available commands               |
-| `about`    | Display my graphical profile card         |
-| `projects` | List my work (clickable links)            |
-| `contact`  | Send me a secure email (Interactive Form) |
-| `theme`    | Change color scheme (try `theme matrix`)  |
-| `clear`    | Clean the terminal buffer                 |
+## Development
 
-## 📦 Installation & Setup
+```bash
+npm install
+npm run dev
+```
 
-1.  **Clone the repo**:
+## Production Build & Deployment
 
-    ```bash
-    git clone https://github.com/Gurukrishnaa/cli-portfolio.git
-    cd cli-portfolio
-    ```
+```bash
+npm run build
+```
 
-2.  **Install dependencies**:
-
-    ```bash
-    npm install
-    ```
-
-3.  **Environment Setup**:
-    Create a `.env.local` file for the email feature:
-
-    ```env
-    EMAIL_USER=your-email@gmail.com
-    EMAIL_PASS=your-google-app-password
-    ```
-
-4.  **Run Dev Server**:
-    ```bash
-    npm run dev
-    ```
-    Open `http://localhost:3000`.
-
-## ☁️ Deployment (Vercel)
-
-1.  Push your code to [GitHub](https://github.com/Gurukrishnaa/cli-portfolio).
-2.  Go to [Vercel](https://vercel.com) and "Import Project".
-3.  **Important**: Add your Environment Variables (`EMAIL_USER`, `EMAIL_PASS`) in the Vercel Dashboard settings.
-4.  Hit **Deploy**.
-
-## 👨‍💻 Credits
-
-Made with ❤️ and ☕ by **Guru Krishnaa**.
+- Outputs to `dist/` with `dist/CNAME` (`gurukrishnaak.is-a.dev`) preserved automatically from `public/CNAME`.
+- Configured for zero-config **Vercel** deployment via `vercel.json`.
